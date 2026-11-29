@@ -1,6 +1,6 @@
 # check=skip=SecretsUsedInArgOrEnv
 # Vite embeds only public client settings. Runtime secrets stay in Coolify.
-FROM node:24-alpine AS build
+FROM node:24.22.3-alpine AS build
 
 WORKDIR /app
 ENV PNPM_HOME=/pnpm
@@ -18,7 +18,7 @@ ENV VITE_MAGIUM_API_URL="${VITE_MAGIUM_API_URL}"
 ENV VITE_MAGIUM_TURNSTILE_SITE_KEY="${VITE_MAGIUM_TURNSTILE_SITE_KEY}"
 RUN pnpm build
 
-FROM node:24-alpine AS server-deps
+FROM node:24.22.3-alpine AS server-deps
 
 WORKDIR /app/services/translation-api
 ENV PNPM_HOME=/pnpm
@@ -29,7 +29,7 @@ RUN corepack enable && corepack prepare pnpm@11.9.0 --activate
 COPY services/translation-api/package.json services/translation-api/pnpm-lock.yaml ./
 RUN pnpm install --prod --frozen-lockfile
 
-FROM node:24-alpine AS prod
+FROM node:24.22.3-alpine AS prod
 
 WORKDIR /app
 ENV NODE_ENV=production
